@@ -31,8 +31,10 @@ export default function LandingPage() {
     // face shows twice in the row. Butter is left out here only: its yellow is a creator's
     // choice, not the landing page's green and pink.
     const showcase = SHOWCASE.filter((template) => template.id !== "butter");
-    const rail = [sasha, folake, amara, kwame, hana, clara, daniel, lucia, zoe, marcus, leo, theo, ines, noor];
-    const looks = showcase.map((template, i) => ({ name: template.name, page: { ...rail[i % rail.length], theme: template.theme } }));
+    // "Pick a look": six of the best, each on a different person. Six, not all of them: every
+    // card is a whole page, and the rest are a tap away in the editor
+    const rail = [sasha, folake, amara, kwame, hana, clara];
+    const looks = ["velvet", "sunset", "rosebud", "bloom", "noir", "lavender"].map((id, i) => ({ name: TEMPLATES.find((template) => template.id === id)!.name, page: { ...rail[i], theme: themeOf(id) } }));
 
     // the zoom section's wall: fourteen different people round Mira, each in a different look
     const wall = [elena, sasha, noor, theo, ines, amara, lucia, zoe, folake, hana, clara, daniel, kwame, leo];

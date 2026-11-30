@@ -21,6 +21,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/Toast";
+import { Analytics } from "@vercel/analytics/next";
 
 // Bricolage Grotesque (heavy) for headlines and Manrope for everything else: Roselle's own type
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
@@ -76,6 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <body className="flex min-h-full flex-col" suppressHydrationWarning>
                 {children}
                 <Toaster />
+                {/* page views on Vercel (free, no cookies), to see who visits the landing page and creator pages */}
+                <Analytics />
             </body>
         </html>
     );

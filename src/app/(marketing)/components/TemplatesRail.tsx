@@ -11,9 +11,10 @@ import { Pill } from "./Pill";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// The templates, as a row of real pages that slides sideways while the screen holds still:
+// A few of the looks, as a row of real pages that slides sideways while the screen holds still:
 // scrolling down moves the row left. Each page leans a little and straightens as it passes the
-// middle. With reduced motion it's a plain row you can swipe.
+// middle. With reduced motion it's a plain row you can swipe. Six pages, not all of them: each is
+// a whole page to draw, and a long row of them is what made phones stutter here.
 export function TemplatesRail({ looks }: { looks: { name: string; page: PageDoc }[] }) {
     const ref = useRef<HTMLElement>(null);
 
@@ -28,7 +29,7 @@ export function TemplatesRail({ looks }: { looks: { name: string; page: PageDoc 
                 const slide = gsap.to(track, {
                     x: () => -distance(),
                     ease: "none",
-                    scrollTrigger: { trigger: ref.current, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+                    scrollTrigger: { trigger: ref.current, start: "top top", end: () => `+=${distance()}`, pin: true, anticipatePin: 1, scrub: 0.6, invalidateOnRefresh: true },
                 });
 
                 gsap.utils.toArray<HTMLElement>("[data-look]").forEach((look, i) => {
@@ -45,7 +46,7 @@ export function TemplatesRail({ looks }: { looks: { name: string; page: PageDoc 
 
     return (
         <section ref={ref} id="templates" aria-labelledby="templates-title" className="flex min-h-svh flex-col justify-center overflow-hidden bg-shell py-20 text-forest">
-            <div data-track className="flex w-max items-center gap-10 px-5 lg:gap-14 lg:px-10 motion-reduce:w-auto motion-reduce:overflow-x-auto">
+            <div data-track className="flex w-max items-center will-change-transform gap-10 px-5 lg:gap-14 lg:px-10 motion-reduce:w-auto motion-reduce:overflow-x-auto">
                 <div className="w-[min(78vw,460px)] shrink-0">
                     <h2 id="templates-title" className="font-(family-name:--font-anton) text-[clamp(3.4rem,7vw,7rem)] leading-[0.88] uppercase">
                         Pick a look.

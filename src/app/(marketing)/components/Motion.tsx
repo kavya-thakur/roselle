@@ -7,6 +7,8 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+// a phone's address bar sliding away resizes the screen: don't re-measure every pinned section for it (the jump and stutter on scroll)
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // Wraps the whole landing page and adds the one quiet motion the sections share: as a heading
 // (data-heading) comes into view its lines slide up out of a mask, and blocks marked data-rise
