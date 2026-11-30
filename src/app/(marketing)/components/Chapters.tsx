@@ -23,6 +23,20 @@ const MOODS = [
     { bg: "#e0408f", ink: "#ffffff", accent: "#0b4d2c", line: "#0b4d2c" },
 ];
 
+// chapter three's example numbers: a photographer's month
+const TAPS = [
+    { label: "Book a session", taps: 1204 },
+    { label: "Wedding portfolio", taps: 862 },
+    { label: "Instagram", taps: 431 },
+    { label: "Price list", taps: 268 },
+];
+const SOURCES = [
+    { name: "Instagram", share: 58, colour: "bg-pink" },
+    { name: "WhatsApp", share: 21, colour: "bg-forest" },
+    { name: "QR code", share: 12, colour: "bg-[#f6b5cf]" },
+    { name: "Google", share: 9, colour: "bg-[#e6c34d]" },
+];
+
 const CARD = "rounded-2xl bg-paper text-ink shadow-[0_2px_6px_rgb(20_20_20/0.06),0_24px_48px_-20px_rgb(20_20_20/0.35)]";
 
 // Three short chapters about using Roselle. The section changes colour as each one takes over,
@@ -89,6 +103,9 @@ export function Chapters({ page, looks }: { page: PageDoc; looks: PageDoc[] }) {
                         onUpdate: () => (number.textContent = Math.round(counter.value).toLocaleString("en-US") + (number.dataset.suffix ?? "")),
                     });
                 });
+                gsap.utils.toArray<HTMLElement>("[data-bar]").forEach((bar) =>
+                    gsap.from(bar, { scaleX: 0, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: bar, start: "top 90%" } }),
+                );
                 gsap.fromTo("[data-chart]", { drawSVG: "0%" }, { drawSVG: "100%", duration: 2, ease: "power2.inOut", scrollTrigger: { trigger: "[data-chart]", start: "top 85%" } });
             });
         },
@@ -131,27 +148,64 @@ export function Chapters({ page, looks }: { page: PageDoc; looks: PageDoc[] }) {
 
             {/* ---------- 03: seeing what works ---------- */}
             <Chapter number="03" title={["See what", "people tap."]} body="Views, visitors and clicks for every link, with where people came from. Honest numbers, no tracking that follows anyone around.">
-                <div className="relative mx-auto h-[560px] w-full max-w-[520px]">
-                    <img data-speed="0.6" src={photo(PHOTOS.sasha.id, 600)} alt="" className="absolute top-[4%] left-[8%] w-[56%] rotate-[-5deg] rounded-[2rem] shadow-lifted" />
-                    <div data-speed="1.3" className={`${CARD} absolute top-[10%] right-0 w-[58%] p-5`}>
+                <div className="relative mx-auto h-[660px] w-full max-w-[520px] sm:h-[560px]">
+                    {/* the views this month, with the chart drawing itself */}
+                    <div data-speed="1.3" className={`${CARD} absolute top-0 right-0 w-[56%] p-5`}>
                         <p className="text-[13px] font-semibold text-ink/55">Page views, this month</p>
-                        <p data-count="12480" className="mt-1 font-(family-name:--font-anton) text-5xl text-forest">
+                        <p data-count="12480" className="mt-1 font-(family-name:--font-anton) text-4xl text-forest sm:text-5xl">
                             12,480
                         </p>
                         <svg viewBox="0 0 240 70" className="mt-3 w-full">
                             <path data-chart d="M2 62 C 30 58, 44 40, 70 46 S 110 22, 140 30 S 190 6, 238 10" fill="none" stroke="#e0408f" strokeWidth="4" strokeLinecap="round" />
                         </svg>
                     </div>
-                    <div data-speed="1.8" className={`${CARD} absolute right-[12%] bottom-[10%] flex items-center gap-3 p-4 pr-6`}>
-                        <span className="grid size-11 place-items-center rounded-xl bg-forest text-rose">
-                            <IconTrendingUp size={22} />
-                        </span>
-                        <span>
-                            <span data-count="34" data-suffix="%" className="block font-(family-name:--font-anton) text-3xl leading-none text-forest">
-                                34%
+
+                    {/* the point of it: which links get tapped, the bars filling in */}
+                    <div data-speed="0.6" className={`${CARD} absolute top-[27%] left-0 z-10 w-[86%] p-5 sm:top-[30%] sm:w-[80%]`}>
+                        <p className="text-[13px] font-semibold text-ink/55">Taps, this month</p>
+                        <ul className="mt-4 space-y-3.5">
+                            {TAPS.map((link, i) => (
+                                <li key={link.label}>
+                                    <div className="flex items-baseline justify-between gap-3 text-[14px]">
+                                        <span className="truncate font-semibold">{link.label}</span>
+                                        <span data-count={link.taps} className="shrink-0 font-semibold text-forest tabular-nums">
+                                            {link.taps.toLocaleString("en-US")}
+                                        </span>
+                                    </div>
+                                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-forest/10">
+                                        <div data-bar className={`h-full origin-left rounded-full ${i === 0 ? "bg-pink" : "bg-forest"}`} style={{ width: `${(link.taps / TAPS[0].taps) * 100}%` }} />
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-4 flex items-center gap-2 border-t border-ink/10 pt-3.5 text-[13px] text-ink/60">
+                            <IconTrendingUp size={16} className="text-pink" />
+                            <span>
+                                <span data-count="34" data-suffix="%" className="font-semibold text-forest">
+                                    34%
+                                </span>{" "}
+                                of visitors tap a link
                             </span>
-                            <span className="text-[13px] text-ink/60">of visitors tap a link</span>
-                        </span>
+                        </p>
+                    </div>
+
+                    {/* where they came from */}
+                    <div data-speed="1.8" className={`${CARD} absolute right-0 bottom-0 z-20 w-[88%] p-4 sm:right-[2%] sm:w-[64%]`}>
+                        <p className="text-[13px] font-semibold text-ink/55">Where they came from</p>
+                        <div className="mt-3 flex h-2.5 overflow-hidden rounded-full">
+                            {SOURCES.map((source) => (
+                                <span key={source.name} data-bar className={`h-full origin-left ${source.colour}`} style={{ width: `${source.share}%` }} />
+                            ))}
+                        </div>
+                        <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[12.5px]">
+                            {SOURCES.map((source) => (
+                                <li key={source.name} className="flex items-center gap-1.5">
+                                    <span className={`size-2 shrink-0 rounded-full ${source.colour}`} />
+                                    <span className="truncate text-ink/70">{source.name}</span>
+                                    <span className="ml-auto font-semibold tabular-nums">{source.share}%</span>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
             </Chapter>
